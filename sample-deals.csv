@@ -1,0 +1,7 @@
+time,symbol,side,profit,commission,swap
+2026-01-05 09:05:00,XAUUSD,buy,100,-2,0
+2026-01-06 09:35:00,XAUUSD,sell,-50,-2,0
+2026-01-07 13:40:00,XAUUSD,buy,125,-2,0
+2026-01-08 10:15:00,XAUUSD,sell,-40,-2,0
+2026-02-03 08:45:00,XAUUSD,buy,80,-2,0
+2026-02-06 12:15:00,XAUUSD,sell,0,-2,0

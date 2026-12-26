@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {csvRows,parseRows,dateISO,metrics,n,positionSize,ruleCheck,simulate} from '../dist/engine.mjs';
+import {csvRows,parseRows,dateISO,metrics,n,positionSize,ruleCheck,simulate} from './engine.mjs';
 const records=[{time:'2026-01-01T00:00:00Z',profit:100,close:true},{time:'2026-01-02T00:00:00Z',profit:-75,close:true},{time:'2026-02-02T00:00:00Z',profit:125,close:true},{time:'2026-02-03T00:00:00Z',profit:0,close:true}];
 test('CSV strings, quotes, commas, tabs and numerics',()=>{assert.deepEqual(csvRows('time,profit,comment\n2026-01-01,12,"a,b"')[1],['2026-01-01','12','a,b']);assert.equal(csvRows('time\tprofit\n2026-01-01\t100')[1][1],'100');assert.equal(n('(1,200.25)'),-1200.25);assert.equal(n('12,50'),12.5);});
 test('MT5 time and Excel serial date',()=>{assert.equal(dateISO('2026.01.03 09:30:00'),'2026-01-03T09:30:00.000Z');assert.equal(dateISO(46025).slice(0,10),'2026-01-03');assert.equal(dateISO('invalid'),null);});
-test('sample correct net including commission',()=>{let r=parseRows(csvRows(readFileSync(new URL('../examples/sample-deals.csv',import.meta.url),'utf8')));assert.equal(r.trades.length,6);assert.equal(metrics(r.trades,10000).net,203);});
+test('sample correct net including commission',()=>{let r=parseRows(csvRows(readFileSync(new URL('./sample-deals.csv',import.meta.url),'utf8')));assert.equal(r.trades.length,6);assert.equal(metrics(r.trades,10000).net,203);});
 test('entry commission included, deposits excluded, partial closes counted',()=>{const r=parseRows(csvRows('Time,Type,Direction,Profit,Commission,Swap\n2026.01.01 00:00:01,balance,,10000,0,0\n2026.01.01 01:00:00,buy,in,0,-2,0\n2026.01.02 01:00:00,sell,out,100,-2,-1\n2026.01.03 00:00:01,balance,,500,0,0'));assert.equal(r.deposit,10000);assert.equal(r.trades.length,2);const m=metrics(r.trades,10000);assert.equal(m.count,1);assert.equal(m.net,95);assert.equal(m.winRate,100);});
 test('metrics: win rate, drawdown, profit factor, periods',()=>{const m=metrics(records,1000);assert.equal(m.net,150);assert.equal(m.count,4);assert.equal(m.winRate,50);assert.equal(m.pf,3);assert.equal(m.maxDD,75);assert.ok(Math.abs(m.maxDDPct-75/1100*100)<1e-10);assert.equal(m.months['2026-01'],25);assert.equal(m.months['2026-02'],125);});
 test('position size rounds down and respects risk',()=>{let p=positionSize({equity:25000,riskPct:.5,entry:2600,stop:2595,contract:100,step:.01,minLot:.01});assert.equal(p.lots,.25);assert.equal(p.actual,125);p=positionSize({equity:100,riskPct:.1,entry:2600,stop:2595,contract:100,step:.01,minLot:.01});assert.equal(p.lots,0);});

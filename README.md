@@ -4,6 +4,8 @@ A free, open-source, browser-local strategy analytics workspace for traders, stu
 
 **Status:** v0.1.0 initial release. The included sample is synthetic, not a verified backtest or live strategy. This project does not execute trades or promise returns.
 
+**[Launch TradeLab Open](https://vinilkvtrade-beep.github.io/TradeLab-Open/)** · [Report an issue](https://github.com/vinilkvtrade-beep/TradeLab-Open/issues)
+
 ## Features
 
 - Import MT5 Strategy Tester HTML or XLSX reports containing a Deals table; also CSV/TSV.
@@ -21,7 +23,7 @@ A free, open-source, browser-local strategy analytics workspace for traders, stu
 Requires a modern browser; XLSX imports require the browser's native ZIP decompression API. From the repository root:
 
 ```sh
-python3 -m http.server 8000 --directory dist
+python3 -m http.server 8000
 ```
 
 Open http://localhost:8000. Do not double-click index.html; browser module loading needs HTTP.
@@ -29,7 +31,7 @@ Open http://localhost:8000. Do not double-click index.html; browser module loadi
 Tests need Node.js 20+:
 
 ```sh
-node --test tests/*.test.mjs
+node --test engine.test.mjs
 ```
 
 ## Import a report
@@ -39,7 +41,7 @@ node --test tests/*.test.mjs
 3. Verify net P/L and the number of closed records against your original report. If they differ, inspect the records and file structure.
 4. Import additional reports to compare strategies.
 
-CSV needs a date/time column (e.g. `time`) and P/L column (e.g. `profit`), optional `symbol`, `side`, `commission`, `fee`, `swap`, `direction` (in/out), and `type`. Use YYYY-MM-DD or YYYY.MM.DD date format. For undirected CSV, each row is assumed to be a closed record. Costs must be signed values (negative for expenses). Do not add separate cost columns if profit already includes those costs. See [examples/sample-deals.csv](examples/sample-deals.csv).
+CSV needs a date/time column (e.g. `time`) and P/L column (e.g. `profit`), optional `symbol`, `side`, `commission`, `fee`, `swap`, `direction` (in/out), and `type`. Use YYYY-MM-DD or YYYY.MM.DD date format. For undirected CSV, each row is assumed to be a closed record. Costs must be signed values (negative for expenses). Do not add separate cost columns if profit already includes those costs. See [sample-deals.csv](sample-deals.csv).
 
 The label "as exported" means unzoned report timestamps are used as exported rather than converted to the broker's daily reset zone. Currency amounts are in the report's currency; no automatic conversion. Source formats differ across MT5 builds and brokers; English Deals headers are supported first. Legacy XLS, multilingual headers, multi-currency P/L, 1904-date-system Excel files and summary-only reports are not supported. Maximum input size 25 MB.
 
@@ -54,12 +56,14 @@ The label "as exported" means unzoned report timestamps are used as exported rat
 
 ## Deploy on GitHub Pages
 
-1. Create a public GitHub repository named `tradelab-open`; upload this source tree **without** a zip wrapper, leaving `dist/`, `tests/`, `examples/` and `.github/` intact.
-2. In Settings → Pages, set Source to **GitHub Actions**. The provided workflow tests and deploys the static `dist/` directory on push to `main` or manual dispatch.
-3. Once Actions succeeds, open the Pages URL shown in Settings.
-4. Keep the README up to date; respond to real issues, test real export variants and accept useful pull requests.
+This repository uses a flat layout: the application, sample and tests are at its root.
 
-GitHub Actions requires repository permission. If you prefer branch-based deployment, serve the contents of `dist/` from a dedicated `gh-pages` branch at its root.
+1. In repository Settings → Pages, select **Deploy from a branch**.
+2. Choose **main** and **/ (root)**, then save.
+3. Check the automatic Pages deployment under Actions.
+4. Visit the live URL or your own fork's Pages URL.
+
+The original `pages.yml` at the repository root is a legacy example from the nested-layout source package and is not an active workflow. GitHub Pages uses its built-in deployment instead. Run the tests locally before changes; an automated test-only workflow can be added later under `.github/workflows/`.
 
 ## Roadmap
 

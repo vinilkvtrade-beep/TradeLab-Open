@@ -63,7 +63,7 @@ This repository uses a flat layout: the application, sample and tests are at its
 3. Check the automatic Pages deployment under Actions.
 4. Visit the live URL or your own fork's Pages URL.
 
-The original `pages.yml` at the repository root is a legacy example from the nested-layout source package and is not an active workflow. GitHub Pages uses its built-in deployment instead. Run the tests locally before changes; an automated test-only workflow can be added later under `.github/workflows/`.
+The original `pages.yml` at the repository root is a legacy example from the nested-layout source package and is not an active workflow. GitHub Pages uses its built-in deployment instead. The automated [Regression tests workflow](https://github.com/vinilkvtrade-beep/TradeLab-Open/actions/workflows/tests.yml) runs the root-level test suite on changes to `main` and pull requests. Run the tests locally as well.
 
 ## Roadmap
 
